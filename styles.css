@@ -1,0 +1,436 @@
+/* Google AI Mode Local Archive Extension */
+
+.gaim-archived-hidden {
+  display: none !important;
+}
+
+/* Main container anchored directly above .UHDKPe inside .lfsUlf */
+.gaim-archive-section {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  padding-inline: 8px 12px;
+  padding-block: 0;
+  box-sizing: border-box;
+  font-family: var(--LI4Bo, "Google Sans", Arial, sans-serif, "Noto Color Emoji");
+  color: var(--lhs-primary-font, var(--bbQxAb, #e8eaed));
+}
+
+/* Expandable drawer that opens UPWARD above the "Архив" button */
+.gaim-archive-panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  margin-bottom: 0;
+  border-radius: 12px;
+  pointer-events: none;
+  transition:
+    max-height 220ms cubic-bezier(0.2, 0, 0, 1),
+    opacity 160ms ease,
+    margin-bottom 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.gaim-archive-section.is-open .gaim-archive-panel {
+  max-height: min(44vh, 360px);
+  opacity: 1;
+  margin-bottom: 4px;
+  pointer-events: auto;
+  border-top: 1px solid color-mix(in srgb, var(--lhs-secondary-font, #9aa0a6) 22%, transparent);
+  padding-top: 6px;
+}
+
+.gaim-archive-search-wrap {
+  padding: 0 2px 6px;
+  flex-shrink: 0;
+}
+
+.gaim-archive-search {
+  width: 100%;
+  box-sizing: border-box;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid color-mix(in srgb, var(--lhs-secondary-font, #9aa0a6) 26%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--lhs-primary-font, #f0f2f5) 5%, transparent);
+  color: var(--lhs-primary-font, var(--bbQxAb, #e8eaed));
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.gaim-archive-search::placeholder {
+  color: var(--lhs-secondary-font, var(--IXoxUe, #9aa0a6));
+}
+
+.gaim-archive-search:focus {
+  border-color: color-mix(in srgb, var(--lhs-primary-font, #e8eaed) 40%, transparent);
+  background: color-mix(in srgb, var(--lhs-primary-font, #f0f2f5) 8%, transparent);
+}
+
+.gaim-archive-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  padding-right: 2px;
+}
+
+.gaim-archive-panel:hover .gaim-archive-list {
+  scrollbar-color: var(--lhs-scrollbar-thumb-color, #b5b9c4) transparent;
+}
+
+.gaim-archive-empty {
+  padding: 10px 12px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--lhs-secondary-font, var(--IXoxUe, #9aa0a6));
+}
+
+.gaim-archive-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  border-radius: 10px;
+  transition: background-color 120ms ease;
+}
+
+.gaim-archive-row:hover {
+  background-color: var(--lhs-hover-background-color, color-mix(in srgb, #f0f2f5 8%, transparent));
+}
+
+.gaim-archive-row.is-active {
+  background-color: var(--lhs-menu-open-background-color, color-mix(in srgb, #f0f2f5 11%, transparent));
+}
+
+.gaim-archive-open-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 6px 0 12px;
+  border: none;
+  background: transparent;
+  color: var(--lhs-primary-font, var(--bbQxAb, #e8eaed));
+  font-family: var(--LI4Bo, "Google Sans", Arial, sans-serif, "Noto Color Emoji");
+  font-size: var(--Mhs7de, 14px);
+  font-weight: 400;
+  line-height: var(--XWv1if, 20px);
+  text-align: start;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+.gaim-archive-open-btn.is-unavailable {
+  opacity: 0.65;
+}
+
+.gaim-archive-row-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gaim-archive-row-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.gaim-archive-restore-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  margin-right: 4px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--lhs-secondary-font, var(--IXoxUe, #9aa0a6));
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+.gaim-archive-row:hover .gaim-archive-restore-btn,
+.gaim-archive-row:focus-within .gaim-archive-restore-btn {
+  opacity: 1;
+}
+
+.gaim-archive-restore-btn:hover {
+  background-color: var(--lhs-hover-background-color, color-mix(in srgb, #f0f2f5 14%, transparent));
+  color: var(--lhs-primary-font, var(--bbQxAb, #e8eaed));
+}
+
+/* Main "Архив" toggle button — mirrors Google's .KMQZA ("Настройки") */
+.gaim-archive-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  width: 100%;
+  height: 40px;
+  padding-inline: 12px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--lhs-primary-font, var(--bbQxAb, #e8eaed));
+  font-family: var(--LI4Bo, "Google Sans", Arial, sans-serif, "Noto Color Emoji");
+  font-size: var(--Mhs7de, 14px);
+  font-weight: var(--ofwUBc, 400);
+  line-height: var(--XWv1if, 20px);
+  cursor: pointer;
+  box-sizing: border-box;
+  text-align: start;
+  transition: background-color 120ms ease;
+}
+
+.gaim-archive-toggle:hover:not(:disabled) {
+  background-color: var(--lhs-hover-background-color, color-mix(in srgb, #f0f2f5 8%, transparent));
+}
+
+.gaim-archive-toggle:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.gaim-archive-section.is-open .gaim-archive-toggle {
+  background-color: var(--lhs-menu-open-background-color, color-mix(in srgb, #f0f2f5 8%, transparent));
+}
+
+/* "Архивировать всё" button directly below "Архив" — 2px gap above and 2px above Google's "Настройки" button (inside .UHDKPe's 8px top padding) */
+.gaim-archive-all-btn {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  width: 100%;
+  height: 40px;
+  margin-top: 2px;
+  margin-bottom: -6px;
+  padding-inline: 12px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--lhs-secondary-font, var(--IXoxUe, #9aa0a6));
+  font-family: var(--LI4Bo, "Google Sans", Arial, sans-serif, "Noto Color Emoji");
+  font-size: var(--Mhs7de, 14px);
+  font-weight: var(--ofwUBc, 400);
+  line-height: var(--XWv1if, 20px);
+  cursor: pointer;
+  box-sizing: border-box;
+  text-align: start;
+  transition: background-color 120ms ease, color 120ms ease, opacity 120ms ease;
+}
+
+.gaim-archive-all-btn:hover:not(:disabled) {
+  background-color: var(--lhs-hover-background-color, color-mix(in srgb, #f0f2f5 8%, transparent));
+  color: var(--lhs-primary-font, var(--bbQxAb, #e8eaed));
+}
+
+.gaim-archive-all-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.gaim-archive-toggle-icon {
+  display: flex;
+  flex-shrink: 0;
+  margin-inline-start: -1px;
+  color: inherit;
+}
+
+.gaim-archive-toggle-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gaim-archive-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--lhs-secondary-font, var(--IXoxUe, #9aa0a6));
+  background: color-mix(in srgb, var(--lhs-primary-font, #f0f2f5) 8%, transparent);
+  box-sizing: border-box;
+}
+
+.gaim-archive-badge:empty {
+  display: none;
+}
+
+.gaim-archive-chevron {
+  display: flex;
+  flex-shrink: 0;
+  color: var(--lhs-secondary-font, var(--IXoxUe, #9aa0a6));
+  transition: transform 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.gaim-archive-section.is-open .gaim-archive-chevron {
+  transform: rotate(180deg);
+}
+
+/* Collapsed sidebar rail icon button (.XeJWVd) */
+.gaim-rail-archive-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gaim-rail-archive-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  margin-block-end: 4px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--lhs-primary-font, var(--bbQxAb, #e8eaed));
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 120ms ease;
+}
+
+.gaim-rail-archive-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.gaim-rail-archive-btn:hover:not(:disabled) {
+  background-color: var(--lhs-hover-background-color, color-mix(in srgb, #f0f2f5 8%, transparent));
+}
+
+.gaim-rail-archive-dot {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lhs-secondary-font, #9aa0a6);
+  display: none;
+}
+
+.gaim-rail-archive-btn.has-items .gaim-rail-archive-dot {
+  display: block;
+}
+
+/* Subtle toast feedback */
+.gaim-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(12px);
+  z-index: 20000;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--lhs-flyout-menu-background, #303134);
+  color: var(--lhs-primary-font, #e8eaed);
+  font-family: "Google Sans", Arial, sans-serif;
+  font-size: 13.5px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.36);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease, transform 160ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.gaim-toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+}
+
+.gaim-toast-undo {
+  border: none;
+  background: transparent;
+  color: #8ab4f8;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 6px;
+}
+
+.gaim-toast-undo:hover {
+  background: rgba(138, 180, 248, 0.12);
+}
+
+/* Menu item safety alignment (in case Google renames .w7Y0zd/.EpPcde) */
+[data-id="gaimArchiveButton"] .gaim-menu-btn {
+  display: flex;
+  align-items: center;
+  background: none;
+  white-space: nowrap;
+  text-align: start;
+  width: 100%;
+  border: none;
+  margin: 0;
+  color: var(--lhs-primary-font, var(--bbQxAb, #e8eaed));
+  cursor: pointer;
+  box-sizing: border-box;
+  gap: 6px;
+  padding-block: 6px;
+  padding-inline: 12px 16px;
+  min-block-size: 36px;
+  border-radius: 12px;
+  font-family: var(--qR8X0, "Google Sans", Arial, sans-serif);
+  font-size: var(--hbmnje, 14px);
+  font-weight: 400;
+  line-height: var(--CbdmE, 20px);
+}
+
+[data-id="gaimArchiveButton"] .gaim-menu-btn:hover {
+  background-color: var(--lhs-hover-background-color, rgba(189, 193, 198, 0.08));
+}
+
+[data-id="gaimArchiveButton"] .gaim-menu-icon {
+  display: flex;
+  align-items: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gaim-archive-panel,
+  .gaim-archive-chevron,
+  .gaim-toast {
+    transition: none;
+  }
+}
